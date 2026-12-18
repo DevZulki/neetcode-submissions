@@ -1,0 +1,27 @@
+
+
+class MinStack {
+    private Deque<int[]> stack;
+
+    public MinStack() {
+        stack = new ArrayDeque<>();
+    }
+
+    public void push(int val) {
+        // store the value together with the minimum so far
+        int min = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);
+        stack.push(new int[] {val, min});
+    }
+
+    public void pop() {
+        stack.pop();
+    }
+
+    public int top() {
+        return stack.peek()[0];
+    }
+
+    public int getMin() {
+        return stack.peek()[1];
+    }
+}
